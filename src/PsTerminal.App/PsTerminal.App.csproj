@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>PsTerminal.App</RootNamespace>
+    <AssemblyName>PsTerminal</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\terminal.ico</ApplicationIcon>
+    <OutputPath>$(PsTerminalBinDir)</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <!-- WPF0001: ThemeMode (тема Fluent для діалогів) у .NET позначено як експериментальний API -->
+    <NoWarn>$(NoWarn);WPF0001;WFO0003</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- WinForms потрібен лише для стандартного діалогу вибору кольору -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\terminal.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PsTerminal.Core\PsTerminal.Core.csproj" />
+    <ProjectReference Include="..\PsTerminal.Protocol\PsTerminal.Protocol.csproj" />
+    <!-- Сервер збирається разом із клієнтом у ту саму теку bin -->
+    <ProjectReference Include="..\PsTerminal.Server\PsTerminal.Server.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+</Project>

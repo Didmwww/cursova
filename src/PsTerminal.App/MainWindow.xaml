@@ -1,0 +1,68 @@
+<Window x:Class="PsTerminal.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PS Terminal"
+        Icon="Assets/terminal.ico"
+        Background="{DynamicResource Chrome.Background}"
+        WindowStartupLocation="CenterScreen"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        MinWidth="360" MinHeight="220"
+        FontFamily="Segoe UI" FontSize="12.5">
+    <Window.Resources>
+        <DataTemplate x:Key="TabHeaderTemplate">
+            <Border x:Name="Bd" Background="Transparent" CornerRadius="7,7,0,0" Margin="0,6,2,0" Padding="12,0,4,0"
+                    Height="32" MinWidth="120" MaxWidth="240" Tag="{Binding}" ToolTip="{Binding ToolTip}"
+                    MouseLeftButtonDown="TabHeader_MouseLeftButtonDown" MouseUp="TabHeader_MouseUp">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource TabCloseButton}" Tag="{Binding}"
+                            Click="TabClose_Click" ToolTip="Закрити вкладку (Ctrl+F4)"/>
+                    <TextBlock x:Name="Glyph" Text="&#xE756;" FontFamily="{StaticResource IconFont}" FontSize="12"
+                               VerticalAlignment="Center" Margin="0,1,8,0" Foreground="{DynamicResource Chrome.TextDim}"/>
+                    <TextBlock x:Name="Label" Text="{Binding Title}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                               Margin="0,0,6,0" Foreground="{DynamicResource Chrome.TextDim}"/>
+                </DockPanel>
+            </Border>
+            <DataTemplate.Triggers>
+                <Trigger SourceName="Bd" Property="IsMouseOver" Value="True">
+                    <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Chrome.TabHover}"/>
+                </Trigger>
+                <DataTrigger Binding="{Binding IsActive}" Value="True">
+                    <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Chrome.TabActive}"/>
+                    <Setter TargetName="Label" Property="Foreground" Value="{DynamicResource Chrome.Text}"/>
+                    <Setter TargetName="Glyph" Property="Foreground" Value="{DynamicResource Chrome.Accent}"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+    </Window.Resources>
+
+    <DockPanel>
+        <DockPanel x:Name="TabStrip" DockPanel.Dock="Top" Height="38" LastChildFill="False"
+                   Background="{DynamicResource Chrome.Background}">
+            <ItemsControl x:Name="TabList" DockPanel.Dock="Left" Margin="6,0,0,0" Focusable="False"
+                          ItemTemplate="{StaticResource TabHeaderTemplate}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+            </ItemsControl>
+            <Button DockPanel.Dock="Left" Style="{StaticResource ChromeButton}" FontFamily="{StaticResource IconFont}"
+                    Content="&#xE710;" FontSize="13" Width="34" Height="30" Margin="4,6,0,2"
+                    ToolTip="Нова вкладка (Ctrl+Shift+T)" Click="NewTabButton_Click"/>
+            <Button x:Name="MenuButton" DockPanel.Dock="Left" Style="{StaticResource ChromeButton}" FontFamily="{StaticResource IconFont}"
+                    Content="&#xE70D;" FontSize="11" Width="30" Height="30" Margin="0,6,0,2"
+                    ToolTip="Профілі та дії" Click="MenuButton_Click"/>
+            <Button DockPanel.Dock="Right" Style="{StaticResource ChromeButton}" FontFamily="{StaticResource IconFont}"
+                    Content="&#xE713;" FontSize="14" Width="34" Height="30" Margin="0,6,8,2"
+                    ToolTip="Налаштування (Ctrl+,)" Click="SettingsButton_Click"/>
+            <Button DockPanel.Dock="Right" Style="{StaticResource ChromeButton}" FontFamily="{StaticResource IconFont}"
+                    Content="&#xE8A9;" FontSize="14" Width="34" Height="30" Margin="0,6,2,2"
+                    ToolTip="Розділити праворуч (Alt+Shift+=)" Click="SplitRightButton_Click"/>
+            <Button DockPanel.Dock="Right" Style="{StaticResource ChromeButton}" FontFamily="{StaticResource IconFont}"
+                    Content="&#xE773;" FontSize="14" Width="34" Height="30" Margin="0,6,2,2"
+                    ToolTip="Палітра команд (Ctrl+Shift+P)" Click="PaletteButton_Click"/>
+        </DockPanel>
+        <Grid x:Name="TabHost" Background="{DynamicResource Chrome.TabActive}" ClipToBounds="True"/>
+    </DockPanel>
+</Window>
