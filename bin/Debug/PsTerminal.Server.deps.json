@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "PsTerminal.Server/1.0.0": {
+        "dependencies": {
+          "PsTerminal.Protocol": "1.0.0"
+        },
+        "runtime": {
+          "PsTerminal.Server.dll": {}
+        }
+      },
+      "PsTerminal.Protocol/1.0.0": {
+        "runtime": {
+          "PsTerminal.Protocol.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "PsTerminal.Server/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "PsTerminal.Protocol/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
