@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <!-- Directory.Build.props імпортується раніше, ніж SDK задає конфігурацію за замовчуванням -->
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Product>PS Terminal</Product>
+    <Company>PS Terminal</Company>
+    <Version>1.0.0</Version>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <!-- Клієнт і сервер збираються в одну теку, щоб клієнт міг запустити сервер -->
+    <PsTerminalBinDir>$(MSBuildThisFileDirectory)bin\$(Configuration)\</PsTerminalBinDir>
+  </PropertyGroup>
+</Project>
